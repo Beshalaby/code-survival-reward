@@ -4,10 +4,10 @@ Sources read on 2026-12-10:
 - Paper: arXiv 2604.20779v2, "SWE-chat: Coding Agent Interactions From Real Users in the Wild" (Baumann, Padmakumar, Li, Yang, Yang, Koyejo), COLM 2026.
 - Dataset card: huggingface.co/datasets/SALT-NLP/SWE-chat.
 
-**Caveat:** this machine's network blocks arxiv.org and huggingface.co, so both were read through a
-web-reader tool that returns a model-written summary, not the raw text. The last ~18k characters of
-the paper PDF and ~2k of the card were not read. Every item marked (verify) must be checked against
-the PDF and the live card before Phase 1 relies on it.
+**Verification (run 2, 2026-12-10):** checked against the real arXiv PDF (39 pages, fetched from
+arxiv.org/pdf/2604.20779) and the raw dataset card README (HF revision
+202b071f18e03c79df5a7287565ce2ebc5ee7756). Items that were marked (verify) are resolved inline
+below. See "Run 2 verification" at the bottom for what changed.
 
 ## Dataset (card, live v2 release)
 - License: **odc-by** (Open Data Commons Attribution). Gated: accept a contact-sharing form on HF.
@@ -56,9 +56,10 @@ commit), agent edits, committed version. After each call, diff old vs. new file 
 - Eq. 3, **code survival rate**: surviving agent lines / agent lines in the final state (net output).
   **65.4%** all modes, 62.6% collaborative, 69.9% vibe coding. This is PROMPT.md's 65.4%.
 - Population for Table 3: excludes human-only sessions, and only sessions whose commit lines can
-  be unambiguously attributed (47.7% of sessions, App. D.3). (verify)
-- Loss breakdown: agent self-overwrite, human overwrite, human deletion (biggest loss). Table 3's
-  columns looked inconsistent in the summary (59.4 + 8.1 + 29.8 = 97.3). (verify)
+  be unambiguously attributed (47.7% of sessions, App. D.3). Verified in the PDF.
+- Loss breakdown (Table 3 bar, verified on the rendered page): survived 59.4, agent self-overwrite
+  8.1, human overwrite unlabeled (thin orange sliver, so about 100 - 97.3 = 2.7 by subtraction),
+  human deletion 29.8. Human deletion is the biggest loss.
 - Not specified: whitespace handling, matching beyond difflib. Concurrent human+agent edits to a
   file can give inconsistent attribution. Semantic survival is not captured.
 - Deletion audit: of 100 deleted agent snippets, 92 never reappeared.
@@ -66,8 +67,8 @@ commit), agent edits, committed version. After each call, diff old vs. new file 
 
 ## Linking
 A session can span several commits and a commit can draw on several sessions; ambiguous cases are
-excluded from commit-level analysis. The exact session-checkpoint join key is not described (verify
-in schema).
+excluded from commit-level analysis (App. D.3, verified). The paper does not give the
+session-checkpoint join key; this must come from the real schema (docs/schema.md, still blocked).
 
 ## Coding modes (per session, by agent-authored share of committed lines)
 - Human-only: 0% (25.0% of sessions)
@@ -80,3 +81,27 @@ in schema).
 - user_persona: expert nitpicker, vague requester, mind changer, other.
 - session_success: 0-100 (mean 73.2; human-human ICC 0.503). Baseline C uses this.
 - repo_type_domain, repo_type_audience.
+
+## Run 2 verification (real PDF, 2026-12-10)
+Confirmed as written: Eq. 1-3 definitions (App. D.2, p. 21-22), difflib.SequenceMatcher replay with
+base/agent tags, Table 3 values (59.4 / 65.4 all modes, 55.9 / 62.6 collaborative, 65.0 / 69.9 vibe),
+47.7% unambiguous sessions (D.3), 92/100 deleted snippets never reappeared (plus 4 reappeared with few
+changes, 4 partly similar), v1 to v2 efficiency 44.3% to 59.4%, kappas 0.709 and 0.888, mean
+session success 73.2, mode shares 25.0 / 33.9 / 41.1.
+
+New or corrected:
+- **Data snapshot.** Paper results are for SWE-chat "as of September 2026" (App. B). The live HF
+  release may have grown since, so our recomputed survival can differ from 65.4% for that reason alone.
+- **Table 3 internal check.** If survival rate = survived / (all agent lines - self-overwrites), the bar
+  gives 59.4 / (100 - 8.1) = 64.6%, not 65.4%. Same gap for collaborative (61.6 vs 62.6) and vibe
+  (69.3 vs 69.9). So the paper probably aggregates Eq. 3 differently from Eq. 2 (for example per
+  commit then averaged, or a different denominator set). Phase 1 validation should report both a
+  pooled and a per-commit-averaged version and see which lands near 65.4.
+- **Vibe boundary.** The paper is inconsistent in three places: intro says ">99%", Sec 3 text says
+  "more than 99%" and "<99%" for collaborative, and Figure 5's caption says ">= 99%". Keep >= 99%.
+- **Whitespace.** The paper does not mention whitespace or formatter normalization anywhere.
+  Our normalized score is an addition; report the unnormalized score as the paper-comparable one.
+- **License.** Ethics statement: only repositories whose licenses allow redistribution are included.
+  Card license odc-by. Redistribution of derived labels is still Bassil's call.
+- **Gating.** HF API reports `gated: auto` (automatic approval after accepting the terms). Data files
+  return 401 without a token.
