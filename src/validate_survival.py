@@ -67,3 +67,18 @@ main = pops["unambiguous_excl_human_only"]
 out["by_mode_raw_with_uncommitted"] = {m: rates(main[main["mode"] == m]) for m in ["collaborative", "vibe", "unknown"]}
 json.dump(out, open("results/survival_validation.json", "w"), indent=1, default=int)
 print(json.dumps(out, indent=1, default=int))
+
+# ---- per-turn label coverage (all commits, files with status ok or uncommitted_in_repo)
+tf = pd.concat([pd.read_parquet(x) for x in sorted(glob.glob("data/labels/parts/*_turnfiles.parquet"))
+                if pd.read_parquet(x).shape[0]], ignore_index=True)
+tt = tf.groupby(["session_id", "turn_idx"]).agg(lines=("turn_lines", "sum"), kept=("kept_raw", "sum"),
+                                                replay_ok_all=("replay_ok", lambda s: bool(s.fillna(True).all())))
+tt = tt[tt.lines > 0]
+lab = tt.kept / tt.lines
+out["turn_labels"] = {"n_turns": int(len(tt)), "n_sessions": int(tt.index.get_level_values(0).nunique()),
+                      "n_turns_all_files_replay_ok": int(tt.replay_ok_all.sum()),
+                      "label_mean": round(float(lab.mean()), 4), "label_median": round(float(lab.median()), 4),
+                      "share_ge_0.8": round(float((lab >= 0.8).mean()), 4),
+                      "share_le_0.2": round(float((lab <= 0.2).mean()), 4)}
+json.dump(out, open("results/survival_validation.json", "w"), indent=1, default=int)
+print(json.dumps(out["turn_labels"]))
