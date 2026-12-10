@@ -1,3 +1,5 @@
 date,provider,model,input_tokens,output_tokens,estimated_usd,running_total_usd,note
 2026-12-10,openai,gpt-6.2-sol,2180,40,0.0048,0.0048,baseline B judge pilot10
 2026-12-10,openai,gpt-6.2-sol,2242104,8638,4.5706,4.5754,baseline B judge valall_gpt-6.2-sol_low
+2026-12-10,openai,gpt-6-luna,19290,163454,0.0837,4.6591,phase5 generation luna_pilot10 (10 turns attempted)
+2026-12-10,openai,gpt-6-luna,763856,4738992,2.4459,7.105,phase5 generation luna (200 turns attempted)

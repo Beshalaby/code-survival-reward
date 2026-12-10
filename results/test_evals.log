@@ -1,0 +1,1 @@
+2026-12-10T19:05Z run5 SANITY CHECK ONLY (not a reported result, no tuning): phase5 metric on the 10 pilot test turns (data/phase5_cands_luna_pilot10.jsonl). mean cand F1 0.115, oracle best-of-8 0.153, original agent 0.968. Code: inline check with src/phase5_metric.py f1.
