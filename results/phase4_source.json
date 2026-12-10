@@ -1,0 +1,14 @@
+{
+ "git_commit": "26218815e7a09d161b348e6449815f3bc87b36e1",
+ "source": "nebius/SWE-rebench-openhands-trajectories",
+ "revision": "35455389ab51bf5e2306bfd436ef72d0f98bf882",
+ "license": "cc-by-4.0",
+ "rows_raw": 67074,
+ "rows_nonempty_patch": 66666,
+ "resolved_rate": 0.4815,
+ "n_repos": 1823,
+ "n_instances": 6299,
+ "instances_with_both_outcomes": 1736,
+ "rows_repo_in_swechat": 0,
+ "median_patch_lines_added": 65.0
+}
