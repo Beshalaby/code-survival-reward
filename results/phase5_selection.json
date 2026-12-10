@@ -1,0 +1,24 @@
+{
+ "git_commit": "70ef55ac7f1b663ad90f00c5aca091f3f735c999",
+ "params": {
+  "out": "data/phase5_turns.jsonl",
+  "n": 200,
+  "per_repo": 10,
+  "max_pre_chars": 60000,
+  "seed": 0
+ },
+ "counts": {
+  "test_turns": 1635,
+  "F1_structure": 531,
+  "F2_replay_exact": 482,
+  "F3_replay_failed": 0,
+  "F3_not_last_turn": 82,
+  "F3_ok": 400,
+  "F4_context_fits": 373,
+  "F5_reference_nonempty": 373,
+  "qualified_repos": 52,
+  "selected": 200,
+  "selected_repos": 48
+ },
+ "out": "data/phase5_turns.jsonl"
+}
