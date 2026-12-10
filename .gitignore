@@ -11,3 +11,15 @@ data/turn_diffs_*.jsonl
 data/raw_ext/
 data/ext_*.parquet
 data/phase5_turns.jsonl
+
+# Dataset-derived content stays local: SWE-chat is gated and redistribution is not approved.
+# Anything quoting prompts/code, per-repo lists, or raw model outputs on dataset turns.
+data/*
+!data/.gitkeep
+results/*.jsonl
+*.jsonl
+*.parquet
+drafts/
+logs/
+.env
+*.env
