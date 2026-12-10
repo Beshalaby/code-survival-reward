@@ -97,7 +97,7 @@ def main():
             txt = c["message"].get("content") or ""
             edits = parse(txt, set(r["pre"]))
             cands.append({"files": edits, "finish": c.get("finish_reason"), "parsed": bool(edits),
-                          "raw_chars": len(txt)})
+                          "raw_chars": len(txt), "raw_if_unparsed": None if edits else txt[:4000]})
         line = json.dumps({"session_id": r["session_id"], "turn_idx": r["turn_idx"], "repo_id": r["repo_id"],
                            "model": a.model, "effort": a.effort, "temperature": a.temperature, "cands": cands,
                            "usage": {"in": u.get("prompt_tokens"), "out": u.get("completion_tokens")}})
