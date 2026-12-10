@@ -48,22 +48,32 @@ def mode(p):
 
 
 files["mode"] = files.agent_percentage.map(mode)
-unamb = files[(files.session_count == 1) & (files.commit_count == 1) & (files.n_cp == 1)]
+strict = files[(files.session_count == 1) & (files.commit_count == 1) & (files.n_cp == 1)]
+single = files[(files.session_count == 1) & (files.commit_count == 1)]
+# drop whole commits that contain any committed file whose replay disagrees with SWE-chat's own
+bad_commits = set(map(tuple, files.loc[(files.status == "ok") & (files.replay_ok == False),
+                                         ["checkpoint_pk", "commit_sha"]].values))
+bad_commits |= set(map(tuple, files.loc[files.status == "edit_replay_failed", ["checkpoint_pk", "commit_sha"]].values))
+clean = lambda df: df[[k not in bad_commits for k in zip(df.checkpoint_pk, df.commit_sha)]]
 pops = {
     "all_commits": files,
-    "unambiguous": unamb,
-    "unambiguous_excl_human_only": unamb[unamb["mode"] != "human_only"],
+    "all_commits_clean_replay": clean(files),
+    "single_session_checkpoint_excl_human_only": single[single["mode"] != "human_only"],
+    "single_session_clean_excl_human_only": clean(single[single["mode"] != "human_only"]),
+    "strict_unambiguous_excl_human_only": strict[strict["mode"] != "human_only"],
 }
 out = {"git_commit": subprocess.check_output(["git", "rev-parse", "HEAD"]).decode().strip(),
        "dataset_revision": "df393df57195593d4227aefc31f691f01d4b81a5", "paper_table3": PAPER,
        "file_status_counts": files.status.value_counts().to_dict(),
-       "replay_ok_rate_on_ok_files": round(float(files.loc[files.status == "ok", "replay_ok"].mean()), 4),
+       "replay_ok_rate_on_ok_files": round(float(files.loc[files.status == "ok", "replay_ok"].astype(float).mean()), 4),
+       "replay_exact_rate_on_ok_files": round(float(files.loc[files.status == "ok", "replay_exact"].astype(float).mean()), 4),
+       "mean_agent_line_coverage": round(float(files.loc[files.status == "ok", "agent_line_coverage"].mean()), 4),
        "populations": {}}
 for name, df in pops.items():
     out["populations"][name] = {
         "raw_with_uncommitted": rates(df), "raw_committed_files_only": rates(df, False),
         "norm_with_uncommitted": rates(df, True, True)}
-main = pops["unambiguous_excl_human_only"]
+main = pops["single_session_checkpoint_excl_human_only"]
 out["by_mode_raw_with_uncommitted"] = {m: rates(main[main["mode"] == m]) for m in ["collaborative", "vibe", "unknown"]}
 json.dump(out, open("results/survival_validation.json", "w"), indent=1, default=int)
 print(json.dumps(out, indent=1, default=int))
