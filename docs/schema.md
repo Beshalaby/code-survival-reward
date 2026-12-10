@@ -1,8 +1,23 @@
 # SWE-chat schema (DRAFT from the dataset card)
 
-**Status:** written from the raw dataset card (HF revision 202b071f18e03c79df5a7287565ce2ebc5ee7756,
-copy in `docs/swe-chat-card-202b071.md`). Column names, dtypes and example rows still need confirming
-against the real parquet files once HF_TOKEN works (NEEDS_BASSIL 1). Example rows are not filled in yet.
+**Status:** written from the dataset card, then checked against the real parquet files at the pinned
+revision df393df (run 2). Column names for repositories, sessions and checkpoints match the card
+exactly. Sizes: commits.parquet 5.1 GB (1,247 row groups, 62,333 rows), conversations.parquet 6.4 GB
+(1,161 row groups, 11,607,572 rows). Example rows are not copied here because they hold user code.
+
+## Facts found on the real data (run 2)
+- `commits.file_attribution` is JSON keyed by repo-relative path. Each value has `attribution`,
+  `agent_version` (SWE-chat's own replay of the agent's final file) and `committed_version` (the
+  full committed file). One extra entry per row can hold a summary instead (`total_committed_lines`,
+  `files_matched_by_name`, ...). This column is 9.4 GB uncompressed; a few rows are ~100 MB each,
+  so read it in small batches.
+- `commits.agent_changes` is a JSON list. Keys: tool_name (Edit 63%, apply_patch 22%, Write 12%,
+  edit, write), file_path (absolute path on the user's machine), old_string/new_string, content
+  (Write, some apply_patch), structured_patch (Claude Code hunks), session_id, change_position,
+  timestamp. About 31% of rows have no session_id/timestamp on any change (older format).
+- Many commit rows have `agent_changes = "[]"`.
+- checkpoints: session_count 1 for 43,217 of 54,918; commit_count 0 for 21,697 (not_found).
+- conversations: 229,909 user_prompt rows, 60,416 system_injected, 474,964 queue_operation.
 
 ## Join graph (card)
 - repositories.repo_id 1-N checkpoints.repo_id
@@ -42,12 +57,10 @@ against the real parquet files once HF_TOKEN works (NEEDS_BASSIL 1). Example row
 - repo_id, is_fork, license_type, repo_type_domain, repo_type_audience
 
 ## Implications for labels (to confirm on real data)
-1. Commits carry a unified diff, not full files. The parent file content is not in the dataset, and
-   github.com is not reachable from this environment (api.github.com is, but rate limited). So a full
-   Appendix D.2 replay from the base file is not possible here for Edit-style calls.
-2. Workable without the base: an agent line that survives into a commit must show up as a `+` line in
-   that commit's patch for that file (it is new relative to the parent). So per turn:
-   survived = agent lines in the turn's final state that match a `+` line of the linked commit patch.
+1. The parent file is not stored, but `committed_version` plus the commit `patch` rebuild it exactly
+   (reverse-apply the hunks). So the full App. D.2 three-state replay is possible (run 2 pipeline),
+   and the run-1 idea of matching only `+` lines is no longer needed.
+2. `agent_version` lets us check our replay file by file (`replay_ok`).
 3. Turn boundary: a `user_prompt` row (excluding `system_injected`, and handling queued prompts) up to
    the next one. `agent_changes.change_position` and conversations `turn_number` must be reconciled.
 4. Unambiguous population: checkpoints with session_count = 1, commit_link_status = linked, and commit

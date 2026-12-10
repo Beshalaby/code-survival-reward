@@ -3,3 +3,5 @@ data/raw/
 logs/*.log
 __pycache__/
 *.pyc
+data/labels/
+data/turns.parquet

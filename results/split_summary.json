@@ -1,0 +1,24 @@
+{
+ "git_commit": "784877a1675cd615e5385a0dce40c0c38bc91e93",
+ "total_sessions": 17968,
+ "splits": {
+  "train": {
+   "repos": 540,
+   "groups": 500,
+   "sessions": 14338,
+   "session_share": 0.798
+  },
+  "val": {
+   "repos": 82,
+   "groups": 79,
+   "sessions": 1807,
+   "session_share": 0.1006
+  },
+  "test": {
+   "repos": 85,
+   "groups": 81,
+   "sessions": 1823,
+   "session_share": 0.1015
+  }
+ }
+}
