@@ -103,7 +103,44 @@ def apply_change(text: str, ch: dict) -> str | None:
     t2 = "\n".join(l.rstrip() for l in text.split("\n"))
     if o2 in t2:
         return t2.replace(o2, new, 1)
-    return None
+    return fuzzy_replace(text, old, new)
+
+
+FUZZY_MIN = 0.8
+
+
+def fuzzy_replace(text: str, old: str, new: str) -> str | None:
+    """Line-level fallback when old_string is not found verbatim (e.g. PII redaction in the
+    transcript, or the user edited the file between agent edits). Anchor on lines of old_string
+    that appear verbatim, try windows of len(old) lines around each anchor, and replace the best
+    window if its character-level difflib ratio >= FUZZY_MIN."""
+    tl = text.split("\n")
+    ol = old.split("\n")
+    n = len(ol)
+    strip_t = [l.strip() for l in tl]
+    anchors = set()
+    for k, l in enumerate(ol):
+        ls = l.strip()
+        if len(ls) < 4:
+            continue
+        for i, t in enumerate(strip_t):
+            if t == ls:
+                anchors.add(i - k)
+        if len(anchors) > 50:
+            break
+    best, best_r = None, 0.0
+    for st in anchors:
+        if st < 0 or st + n > len(tl):
+            continue
+        sm = difflib.SequenceMatcher(a="\n".join(x.strip() for x in ol), b="\n".join(strip_t[st:st + n]))
+        if sm.real_quick_ratio() < FUZZY_MIN or sm.quick_ratio() < FUZZY_MIN:
+            continue
+        r = sm.ratio()
+        if r > best_r:
+            best, best_r = st, r
+    if best is None or best_r < FUZZY_MIN:
+        return None
+    return "\n".join(tl[:best] + new.split("\n") + tl[best + n:])
 
 
 class Replay:
@@ -246,9 +283,17 @@ def process_commit(row: dict, prompt_ts: dict, default_session):
             fr["status"] = "too_large" if failed == "too_large" else "edit_replay_failed"
             file_rows.append(fr); continue
         rp.snapshot(cur_turn)
-        fr["replay_ok"] = (agent_version is not None and
-                           [l.rstrip() for l in text.splitlines()] ==
-                           [l.rstrip() for l in agent_version.splitlines()])
+        if agent_version is None:
+            fr["replay_ok"] = None
+            fr["agent_line_coverage"] = None
+        else:
+            fr["replay_exact"] = ([l.rstrip() for l in text.splitlines()] ==
+                                  [l.rstrip() for l in agent_version.splitlines()])
+            av_set = {norm(l) for l in agent_version.splitlines()}
+            ours = [norm(l) for (t, u), l in zip(rp.owner, rp.lines) if t != "base" and norm(l)]
+            cov = (sum(l in av_set for l in ours) / len(ours)) if ours else 1.0
+            fr["agent_line_coverage"] = cov  # share of our agent lines that SWE-chat's replay also has
+            fr["replay_ok"] = cov >= 0.9
         fr["has_turns"] = has_ts
         com = committed.splitlines()
         km_raw = kept_mask(rp.lines, com, False)
@@ -284,16 +329,19 @@ def process_commit(row: dict, prompt_ts: dict, default_session):
             })
     # Files the agent edited that are not in the commit. If they sit under the repo root
     # (derived from matched paths), every agent line in them was dropped by the human.
+    repo_name = "/" + key[0].split("#")[0].split("/")[-1] + "/"
     for ap, chs in unmatched.items():
-        inside = [r for r in roots if ap.startswith(r)]
-        if not roots:
-            status = "uncommitted_root_unknown"
-        elif not inside or "/.claude/" in ap or "/.git/" in ap:
+        root_src = "commit"
+        if "/.claude/" in ap or "/.git/" in ap or ap.startswith("/tmp/"):
             status = "uncommitted_outside_repo"
+        elif roots:
+            status = "uncommitted_in_repo" if any(ap.startswith(r) for r in roots) else "uncommitted_outside_repo"
+        elif repo_name in ap:  # no committed file matched: fall back to the repo name in the path
+            status, root_src = "uncommitted_in_repo", "repo_name"
         else:
-            status = "uncommitted_in_repo"
+            status = "uncommitted_root_unknown"
         fr = {"checkpoint_pk": key[0], "commit_sha": key[1], "file": ap, "attribution": None,
-              "n_changes": len(chs), "status": status, "replay_ok": None}
+              "n_changes": len(chs), "status": status, "replay_ok": None, "root_source": root_src}
         rp, n_turn = virtual_replay(chs, prompt_ts, default_session)
         if getattr(rp, "too_large", False):
             fr["status"] = "too_large_uncommitted"

@@ -73,3 +73,9 @@ def test_uncommitted_in_repo_file_counts_as_dropped():
     assert st["/home/u/.claude/plans/p.md"]["status"] == "uncommitted_outside_repo"
     t = [r for r in turns if r["turn_idx"] == 0]
     assert sum(r["turn_lines"] for r in t) == 3 and sum(r["kept_raw"] for r in t) == 1
+
+def test_fuzzy_replace_handles_redaction():
+    from labels import apply_change
+    text = "def f():\n    key = 'REDACTED'\n    return key\n"
+    ch = {"old_string": "def f():\n    key = 'abc123'\n    return key", "new_string": "def f():\n    return 1"}
+    assert apply_change(text, ch) == "def f():\n    return 1\n"
