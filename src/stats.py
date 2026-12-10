@@ -41,7 +41,7 @@ fig, ax = plt.subplots(2, 2, figsize=(11, 8))
 ax[0, 0].hist(t.label, bins=20, color="#4a7ab5"); ax[0, 0].set_title("Per-turn survival (all turns)")
 ax[0, 0].set_xlabel("share of the turn's agent lines kept"); ax[0, 0].set_ylabel("turns")
 modes = ["collaborative", "vibe", "human_only", "unknown"]
-ax[0, 1].boxplot([t.label[t["mode"] == m] for m in modes], labels=modes); ax[0, 1].set_title("By session mode")
+ax[0, 1].boxplot([t.label[t["mode"] == m] for m in modes], tick_labels=modes); ax[0, 1].set_title("By session mode")
 b = t.groupby("size_bucket", observed=True).label.mean()
 ax[1, 0].bar(b.index.astype(str), b.values, color="#4a7ab5"); ax[1, 0].set_title("Mean survival by turn size (agent lines)")
 ax[1, 0].set_ylim(0, 1)
