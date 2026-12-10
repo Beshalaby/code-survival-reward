@@ -1,0 +1,88 @@
+{
+ "git_commit": "ce5419f8453bc77e0a78bc8c38f850ebd39fdb37",
+ "n_train": 17963,
+ "n_train_binary": 16694,
+ "val_positive_rate_binary": 0.693,
+ "A_prompt_and_diff_features": {
+  "n_val": 2131,
+  "n_val_binary": 2016,
+  "n_val_repos": 60,
+  "auroc": 0.584,
+  "auroc_ci95": [
+   0.531,
+   0.6327
+  ],
+  "spearman": 0.1159,
+  "spearman_ci95": [
+   0.0333,
+   0.1973
+  ],
+  "top_coefs": {
+   "log_lines": -0.213,
+   "any_test": 0.199,
+   "log_files": 0.17,
+   "log_turn_idx": -0.151,
+   "prompt_intent_debug": 0.067,
+   "prompt_pushback_non_pushback": 0.059,
+   "prompt_intent_connect": -0.048,
+   "prompt_intent_understand": -0.047
+  }
+ },
+ "A_plus_mode_LEAKY": {
+  "n_val": 2131,
+  "n_val_binary": 2016,
+  "n_val_repos": 60,
+  "auroc": 0.6273,
+  "auroc_ci95": [
+   0.5664,
+   0.6875
+  ],
+  "spearman": 0.1815,
+  "spearman_ci95": [
+   0.0907,
+   0.2689
+  ],
+  "top_coefs": {
+   "log_lines": -0.197,
+   "mode_vibe": 0.194,
+   "log_files": 0.186,
+   "any_test": 0.185,
+   "mode_human_only": -0.182,
+   "log_turn_idx": -0.119,
+   "prompt_intent_debug": 0.077,
+   "prompt_pushback_non_pushback": 0.061
+  }
+ },
+ "size_only_neg_lines": {
+  "n_val": 2131,
+  "n_val_binary": 2016,
+  "n_val_repos": 60,
+  "auroc": 0.5085,
+  "auroc_ci95": [
+   0.4698,
+   0.5401
+  ],
+  "spearman": 0.122,
+  "spearman_ci95": [
+   0.071,
+   0.1648
+  ]
+ },
+ "C_session_success": {
+  "n_val": 2131,
+  "n_val_binary": 2016,
+  "n_val_repos": 60,
+  "auroc": 0.6249,
+  "auroc_ci95": [
+   0.5498,
+   0.6903
+  ],
+  "spearman": 0.1673,
+  "spearman_ci95": [
+   0.053,
+   0.2753
+  ],
+  "coverage_of_val": 1.0
+ },
+ "notes": "A_plus_mode_LEAKY uses session mode, which is computed from the committed outcome, so it leaks the label; reported only for reference. Session success is an LLM rating of the whole session."
+}

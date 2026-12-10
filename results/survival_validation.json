@@ -1,5 +1,5 @@
 {
- "git_commit": "2092720d21b9230fda2722c185ac8cf079229035",
+ "git_commit": "ce5419f8453bc77e0a78bc8c38f850ebd39fdb37",
  "dataset_revision": "df393df57195593d4227aefc31f691f01d4b81a5",
  "paper_table3": {
   "survival_all": 65.4,
@@ -9,130 +9,186 @@
   "efficiency_collab": 55.9,
   "efficiency_vibe": 65.0
  },
+ "duplicate_sha_file_rows_dropped": 36738,
  "file_status_counts": {
-  "ok": 74999,
-  "uncommitted_in_repo": 18662,
-  "uncommitted_root_unknown": 13177,
-  "uncommitted_outside_repo": 12084,
-  "edit_replay_failed": 11776,
-  "too_large": 308,
-  "no_patch_for_file": 195,
+  "ok": 55282,
+  "uncommitted_in_repo": 18974,
+  "uncommitted_outside_repo": 9564,
+  "uncommitted_root_unknown": 5777,
+  "edit_replay_failed": 4502,
+  "too_large": 218,
+  "no_patch_for_file": 144,
+  "too_large_uncommitted": 2,
   "reverse_patch_failed": 2
  },
- "replay_ok_rate_on_ok_files": 0.7332,
+ "replay_ok_rate_on_ok_files": 0.9942,
+ "replay_exact_rate_on_ok_files": 0.9437,
+ "mean_agent_line_coverage": 0.997,
  "populations": {
   "all_commits": {
    "raw_with_uncommitted": {
-    "n_commits": 19522,
-    "agent_final_lines": 5548697,
-    "agent_survived": 3906960,
-    "survival_pooled_pct": 70.41,
-    "survival_mean_per_commit_pct": 88.06,
-    "efficiency_pooled_pct": 66.25
+    "n_commits": 16698,
+    "agent_final_lines": 4285257,
+    "agent_survived": 2623888,
+    "survival_pooled_pct": 61.23,
+    "survival_mean_per_commit_pct": 84.33,
+    "efficiency_pooled_pct": 57.27
    },
    "raw_committed_files_only": {
-    "n_commits": 19105,
-    "agent_final_lines": 4028989,
-    "agent_survived": 3906960,
-    "survival_pooled_pct": 96.97,
-    "survival_mean_per_commit_pct": 96.95,
-    "efficiency_pooled_pct": 91.63
+    "n_commits": 15731,
+    "agent_final_lines": 2715469,
+    "agent_survived": 2623888,
+    "survival_pooled_pct": 96.63,
+    "survival_mean_per_commit_pct": 96.72,
+    "efficiency_pooled_pct": 91.06
    },
    "norm_with_uncommitted": {
-    "n_commits": 19518,
-    "agent_final_lines": 4756901,
-    "agent_survived": 3368736,
-    "survival_pooled_pct": 70.82,
-    "survival_mean_per_commit_pct": 88.27,
-    "efficiency_pooled_pct": 57.13
+    "n_commits": 16693,
+    "agent_final_lines": 3687656,
+    "agent_survived": 2280554,
+    "survival_pooled_pct": 61.84,
+    "survival_mean_per_commit_pct": 84.56,
+    "efficiency_pooled_pct": 49.78
    }
   },
-  "unambiguous": {
+  "all_commits_clean_replay": {
    "raw_with_uncommitted": {
-    "n_commits": 1262,
-    "agent_final_lines": 275515,
-    "agent_survived": 225028,
-    "survival_pooled_pct": 81.68,
-    "survival_mean_per_commit_pct": 91.35,
-    "efficiency_pooled_pct": 77.31
+    "n_commits": 14718,
+    "agent_final_lines": 3063201,
+    "agent_survived": 1968358,
+    "survival_pooled_pct": 64.26,
+    "survival_mean_per_commit_pct": 86.61,
+    "efficiency_pooled_pct": 60.57
    },
    "raw_committed_files_only": {
-    "n_commits": 1240,
-    "agent_final_lines": 230438,
-    "agent_survived": 225028,
-    "survival_pooled_pct": 97.65,
-    "survival_mean_per_commit_pct": 97.28,
+    "n_commits": 13982,
+    "agent_final_lines": 2017283,
+    "agent_survived": 1968358,
+    "survival_pooled_pct": 97.57,
+    "survival_mean_per_commit_pct": 97.51,
+    "efficiency_pooled_pct": 92.59
+   },
+   "norm_with_uncommitted": {
+    "n_commits": 14713,
+    "agent_final_lines": 2634796,
+    "agent_survived": 1708966,
+    "survival_pooled_pct": 64.86,
+    "survival_mean_per_commit_pct": 86.83,
+    "efficiency_pooled_pct": 52.59
+   }
+  },
+  "single_session_checkpoint_excl_human_only": {
+   "raw_with_uncommitted": {
+    "n_commits": 7354,
+    "agent_final_lines": 1523007,
+    "agent_survived": 1031156,
+    "survival_pooled_pct": 67.71,
+    "survival_mean_per_commit_pct": 88.04,
+    "efficiency_pooled_pct": 63.95
+   },
+   "raw_committed_files_only": {
+    "n_commits": 7051,
+    "agent_final_lines": 1061084,
+    "agent_survived": 1031156,
+    "survival_pooled_pct": 97.18,
+    "survival_mean_per_commit_pct": 97.44,
     "efficiency_pooled_pct": 92.29
    },
    "norm_with_uncommitted": {
-    "n_commits": 1262,
-    "agent_final_lines": 237416,
-    "agent_survived": 195058,
-    "survival_pooled_pct": 82.16,
-    "survival_mean_per_commit_pct": 91.72,
-    "efficiency_pooled_pct": 67.01
+    "n_commits": 7352,
+    "agent_final_lines": 1311102,
+    "agent_survived": 895257,
+    "survival_pooled_pct": 68.28,
+    "survival_mean_per_commit_pct": 88.28,
+    "efficiency_pooled_pct": 55.52
    }
   },
-  "unambiguous_excl_human_only": {
+  "single_session_clean_excl_human_only": {
    "raw_with_uncommitted": {
-    "n_commits": 1158,
-    "agent_final_lines": 252126,
-    "agent_survived": 207476,
-    "survival_pooled_pct": 82.29,
-    "survival_mean_per_commit_pct": 92.04,
-    "efficiency_pooled_pct": 78.11
+    "n_commits": 6661,
+    "agent_final_lines": 1192441,
+    "agent_survived": 837974,
+    "survival_pooled_pct": 70.27,
+    "survival_mean_per_commit_pct": 89.84,
+    "efficiency_pooled_pct": 66.63
    },
    "raw_committed_files_only": {
-    "n_commits": 1142,
-    "agent_final_lines": 212420,
-    "agent_survived": 207476,
-    "survival_pooled_pct": 97.67,
-    "survival_mean_per_commit_pct": 97.64,
-    "efficiency_pooled_pct": 92.61
+    "n_commits": 6429,
+    "agent_final_lines": 854031,
+    "agent_survived": 837974,
+    "survival_pooled_pct": 98.12,
+    "survival_mean_per_commit_pct": 98.03,
+    "efficiency_pooled_pct": 93.47
    },
    "norm_with_uncommitted": {
-    "n_commits": 1158,
-    "agent_final_lines": 216693,
-    "agent_survived": 179553,
-    "survival_pooled_pct": 82.86,
-    "survival_mean_per_commit_pct": 92.42,
-    "efficiency_pooled_pct": 67.6
+    "n_commits": 6659,
+    "agent_final_lines": 1024583,
+    "agent_survived": 724803,
+    "survival_pooled_pct": 70.74,
+    "survival_mean_per_commit_pct": 90.05,
+    "efficiency_pooled_pct": 57.63
+   }
+  },
+  "strict_unambiguous_excl_human_only": {
+   "raw_with_uncommitted": {
+    "n_commits": 1162,
+    "agent_final_lines": 227886,
+    "agent_survived": 179595,
+    "survival_pooled_pct": 78.81,
+    "survival_mean_per_commit_pct": 90.32,
+    "efficiency_pooled_pct": 74.39
+   },
+   "raw_committed_files_only": {
+    "n_commits": 1130,
+    "agent_final_lines": 183912,
+    "agent_survived": 179595,
+    "survival_pooled_pct": 97.65,
+    "survival_mean_per_commit_pct": 97.17,
+    "efficiency_pooled_pct": 92.34
+   },
+   "norm_with_uncommitted": {
+    "n_commits": 1162,
+    "agent_final_lines": 195386,
+    "agent_survived": 154798,
+    "survival_pooled_pct": 79.23,
+    "survival_mean_per_commit_pct": 90.74,
+    "efficiency_pooled_pct": 64.12
    }
   }
  },
  "by_mode_raw_with_uncommitted": {
   "collaborative": {
-   "n_commits": 328,
-   "agent_final_lines": 93151,
-   "agent_survived": 68465,
-   "survival_pooled_pct": 73.5,
-   "survival_mean_per_commit_pct": 85.43,
-   "efficiency_pooled_pct": 69.92
+   "n_commits": 2205,
+   "agent_final_lines": 535568,
+   "agent_survived": 347509,
+   "survival_pooled_pct": 64.89,
+   "survival_mean_per_commit_pct": 85.19,
+   "efficiency_pooled_pct": 61.54
   },
   "vibe": {
-   "n_commits": 754,
-   "agent_final_lines": 139787,
-   "agent_survived": 127098,
-   "survival_pooled_pct": 90.92,
-   "survival_mean_per_commit_pct": 95.83,
-   "efficiency_pooled_pct": 86.01
+   "n_commits": 3406,
+   "agent_final_lines": 593719,
+   "agent_survived": 429189,
+   "survival_pooled_pct": 72.29,
+   "survival_mean_per_commit_pct": 91.45,
+   "efficiency_pooled_pct": 67.59
   },
   "unknown": {
-   "n_commits": 76,
-   "agent_final_lines": 19188,
-   "agent_survived": 11913,
-   "survival_pooled_pct": 62.09,
-   "survival_mean_per_commit_pct": 82.96,
-   "efficiency_pooled_pct": 59.76
+   "n_commits": 1743,
+   "agent_final_lines": 393720,
+   "agent_survived": 254458,
+   "survival_pooled_pct": 64.63,
+   "survival_mean_per_commit_pct": 84.98,
+   "efficiency_pooled_pct": 61.65
   }
  },
  "turn_labels": {
-  "n_turns": 26483,
-  "n_sessions": 7216,
-  "n_turns_all_files_replay_ok": 18546,
-  "label_mean": 0.6936,
-  "label_median": 1.0,
-  "share_ge_0.8": 0.6613,
-  "share_le_0.2": 0.2671
+  "n_turns": 28756,
+  "n_sessions": 7566,
+  "n_turns_all_files_replay_ok": 28308,
+  "label_mean": 0.6521,
+  "label_median": 0.9922,
+  "share_ge_0.8": 0.617,
+  "share_le_0.2": 0.3063
  }
 }
