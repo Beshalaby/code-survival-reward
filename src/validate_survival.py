@@ -12,6 +12,10 @@ PAPER = {"survival_all": 65.4, "survival_collab": 62.6, "survival_vibe": 69.9,
 
 files = pd.concat([pd.read_parquet(x) for x in sorted(glob.glob("data/labels/parts/*_files.parquet"))
                    if pd.read_parquet(x).shape[0]], ignore_index=True)
+# A commit SHA can sit under several checkpoints (dataset card); count each (sha, file) once.
+n_before = len(files)
+files = files.sort_values(["commit_sha", "file", "checkpoint_pk"]).drop_duplicates(["commit_sha", "file"])
+dup_file_rows_dropped = n_before - len(files)
 cp = pd.read_parquet("data/raw/checkpoints.parquet",
                      columns=["checkpoint_pk", "session_pks", "session_count", "commit_count"])
 ss = pd.read_parquet("data/raw/sessions.parquet",
@@ -64,6 +68,7 @@ pops = {
 }
 out = {"git_commit": subprocess.check_output(["git", "rev-parse", "HEAD"]).decode().strip(),
        "dataset_revision": "df393df57195593d4227aefc31f691f01d4b81a5", "paper_table3": PAPER,
+       "duplicate_sha_file_rows_dropped": int(dup_file_rows_dropped),
        "file_status_counts": files.status.value_counts().to_dict(),
        "replay_ok_rate_on_ok_files": round(float(files.loc[files.status == "ok", "replay_ok"].astype(float).mean()), 4),
        "replay_exact_rate_on_ok_files": round(float(files.loc[files.status == "ok", "replay_exact"].astype(float).mean()), 4),
@@ -81,6 +86,7 @@ print(json.dumps(out, indent=1, default=int))
 # ---- per-turn label coverage (all commits, files with status ok or uncommitted_in_repo)
 tf = pd.concat([pd.read_parquet(x) for x in sorted(glob.glob("data/labels/parts/*_turnfiles.parquet"))
                 if pd.read_parquet(x).shape[0]], ignore_index=True)
+tf = tf.sort_values(["checkpoint_pk"]).drop_duplicates(["session_id", "turn_idx", "commit_sha", "file"])
 tt = tf.groupby(["session_id", "turn_idx"]).agg(lines=("turn_lines", "sum"), kept=("kept_raw", "sum"),
                                                 replay_ok_all=("replay_ok", lambda s: bool(s.fillna(True).all())))
 tt = tt[tt.lines > 0]

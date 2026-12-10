@@ -12,9 +12,11 @@ tf = pd.concat([pd.read_parquet(x) for x in sorted(glob.glob("data/labels/parts/
                 if pd.read_parquet(x).shape[0]], ignore_index=True)
 fl = pd.concat([pd.read_parquet(x) for x in sorted(glob.glob("data/labels/parts/*_files.parquet"))
                 if pd.read_parquet(x).shape[0]], ignore_index=True)
+# A commit SHA can sit under several checkpoints; count each (turn, sha, file) once.
+tf = tf.sort_values("checkpoint_pk").drop_duplicates(["session_id", "turn_idx", "commit_sha", "file"])
 bad = fl[(fl.status == "edit_replay_failed") | ((fl.status == "ok") & (fl.replay_ok == False))]
-bad_commits = set(zip(bad.checkpoint_pk, bad.commit_sha))
-tf["commit_bad"] = [k in bad_commits for k in zip(tf.checkpoint_pk, tf.commit_sha)]
+bad_commits = set(bad.commit_sha)
+tf["commit_bad"] = tf.commit_sha.isin(bad_commits)
 TEST = re.compile(r"(^|/)(tests?|__tests__|spec)(/|$)|(_test|\.test|\.spec|test_)[^/]*$", re.I)
 tf["is_test_file"] = tf.file.map(lambda p: bool(TEST.search(p or "")))
 tf["uncommitted"] = tf.replay_ok.isna()

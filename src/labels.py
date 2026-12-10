@@ -215,7 +215,7 @@ def match_path(agent_path: str, rel_paths):
 
 
 # ---------------------------------------------------------------- one commit row
-def process_commit(row: dict, prompt_ts: dict, default_session):
+def process_commit(row: dict, prompt_ts: dict, default_session, detail: dict | None = None):
     """Return (file_rows, turn_file_rows, diag) for one commit row."""
     changes = json.loads(row["agent_changes"])
     if not changes:
@@ -299,6 +299,8 @@ def process_commit(row: dict, prompt_ts: dict, default_session):
         km_raw = kept_mask(rp.lines, com, False)
         km_norm = kept_mask(rp.lines, com, True)
         agent_idx = [i for i, (t, u) in enumerate(rp.owner) if t != "base"]
+        if detail is not None:
+            detail[rel] = {"lines": rp.lines, "owner": rp.owner, "kept": km_raw, "committed": False}
         fr["agent_cum_lines"] = rp.agent_added  # Eq. 2 denominator (all agent lines ever produced)
         fr["agent_final_lines"] = len(agent_idx)  # Eq. 3 denominator
         fr["agent_survived_raw"] = sum(km_raw[i] for i in agent_idx)
@@ -355,6 +357,9 @@ def process_commit(row: dict, prompt_ts: dict, default_session):
         file_rows.append(fr)
         if status != "uncommitted_in_repo":
             continue
+        if detail is not None:
+            detail[ap] = {"lines": rp.lines, "owner": rp.owner, "kept": [False] * len(rp.lines), "committed": False,
+                          "uncommitted": True}
         alive_final = {u: i for i, (t, u) in enumerate(rp.owner)}
         for tkey, uids in rp.snapshots.items():
             if tkey[0] == "unknown":
