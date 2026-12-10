@@ -151,6 +151,8 @@ class Replay:
         self.owner = [("base", i) for i in range(len(self.lines))]
         self.next_uid = 0
         self.agent_added = 0  # cumulative agent lines produced (Eq. 2 denominator)
+        self.keep_text = False  # detail mode: also keep each turn's end-of-turn lines
+        self.snap_text: dict = {}
         self.snapshots: dict = {}  # turn_key -> set of uids alive at the end of that turn
 
     def step(self, new_text: str, turn_key):
@@ -169,6 +171,8 @@ class Replay:
         self.lines, self.owner = new, own
 
     def snapshot(self, turn_key):
+        if self.keep_text:
+            self.snap_text[turn_key] = [(u, l) for (t, u), l in zip(self.owner, self.lines) if t == turn_key]
         self.snapshots[turn_key] = {
             u: bool(norm(l)) for (t, u), l in zip(self.owner, self.lines) if t == turn_key
         }
@@ -258,6 +262,7 @@ def process_commit(row: dict, prompt_ts: dict, default_session, detail: dict | N
             fr["status"] = "too_large"
             file_rows.append(fr); continue
         rp = Replay(base)
+        rp.keep_text = detail is not None
         text = base
         cur_turn, failed = None, False
         has_ts = True
@@ -300,7 +305,8 @@ def process_commit(row: dict, prompt_ts: dict, default_session, detail: dict | N
         km_norm = kept_mask(rp.lines, com, True)
         agent_idx = [i for i, (t, u) in enumerate(rp.owner) if t != "base"]
         if detail is not None:
-            detail[rel] = {"lines": rp.lines, "owner": rp.owner, "kept": km_raw, "committed": False}
+            detail[rel] = {"lines": rp.lines, "owner": rp.owner, "kept": km_raw, "committed": True,
+                           "turn_text": rp.snap_text}
         fr["agent_cum_lines"] = rp.agent_added  # Eq. 2 denominator (all agent lines ever produced)
         fr["agent_final_lines"] = len(agent_idx)  # Eq. 3 denominator
         fr["agent_survived_raw"] = sum(km_raw[i] for i in agent_idx)
@@ -344,7 +350,7 @@ def process_commit(row: dict, prompt_ts: dict, default_session, detail: dict | N
             status = "uncommitted_root_unknown"
         fr = {"checkpoint_pk": key[0], "commit_sha": key[1], "file": ap, "attribution": None,
               "n_changes": len(chs), "status": status, "replay_ok": None, "root_source": root_src}
-        rp, n_turn = virtual_replay(chs, prompt_ts, default_session)
+        rp, n_turn = virtual_replay(chs, prompt_ts, default_session, keep_text=detail is not None)
         if getattr(rp, "too_large", False):
             fr["status"] = "too_large_uncommitted"
             file_rows.append(fr)
@@ -359,7 +365,7 @@ def process_commit(row: dict, prompt_ts: dict, default_session, detail: dict | N
             continue
         if detail is not None:
             detail[ap] = {"lines": rp.lines, "owner": rp.owner, "kept": [False] * len(rp.lines), "committed": False,
-                          "uncommitted": True}
+                          "uncommitted": True, "turn_text": rp.snap_text}
         alive_final = {u: i for i, (t, u) in enumerate(rp.owner)}
         for tkey, uids in rp.snapshots.items():
             if tkey[0] == "unknown":
@@ -376,10 +382,11 @@ def process_commit(row: dict, prompt_ts: dict, default_session, detail: dict | N
     return file_rows, tf_rows, diag
 
 
-def virtual_replay(chs, prompt_ts, default_session):
+def virtual_replay(chs, prompt_ts, default_session, keep_text=False):
     """Replay edits without the real base. When an edit's old_string is missing, its text is
     added to the state as base lines first, so only lines the agent introduced get agent tags."""
     rp = Replay("")
+    rp.keep_text = keep_text
     text, cur, has_ts = "", None, True
     for pos, ch in chs:
         sid = ch.get("session_id") or default_session

@@ -7,3 +7,4 @@ data/labels/
 data/turns.parquet
 data/labels_run2/
 data/turn_labels.parquet
+data/turn_diffs_*.jsonl
