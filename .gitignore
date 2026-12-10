@@ -8,3 +8,5 @@ data/turns.parquet
 data/labels_run2/
 data/turn_labels.parquet
 data/turn_diffs_*.jsonl
+data/raw_ext/
+data/ext_*.parquet
