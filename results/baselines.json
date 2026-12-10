@@ -84,5 +84,24 @@
   ],
   "coverage_of_val": 1.0
  },
- "notes": "A_plus_mode_LEAKY uses session mode, which is computed from the committed outcome, so it leaks the label; reported only for reference. Session success is an LLM rating of the whole session."
+ "notes": "A_plus_mode_LEAKY uses session mode, which is computed from the committed outcome, so it leaks the label; reported only for reference. Session success is an LLM rating of the whole session.",
+ "B_llm_judge": {
+  "n_val": 2130,
+  "n_val_binary": 2015,
+  "n_val_repos": 60,
+  "auroc": 0.5642,
+  "auroc_ci95": [
+   0.5143,
+   0.6194
+  ],
+  "spearman": 0.1235,
+  "spearman_ci95": [
+   0.0483,
+   0.2069
+  ],
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "low",
+  "details": "results/baseline_b.json",
+  "git_commit_scoring": "32a8b8fac9c5136b8a3e6c05f099779611e19e5f"
+ }
 }
