@@ -14,3 +14,18 @@ def test_partial_and_whitespace():
 
 def test_both_empty():
     assert f1({"a": "x\n"}, {}, {"a": "x\n"}) == 1.0
+
+from phase5_metric import fuzzy_f1
+
+def test_fuzzy_identical_and_empty():
+    assert fuzzy_f1({"a": "x\n"}, {"a": "x\ny\n"}, {"a": "x\ny\n"}) == 1.0
+    assert fuzzy_f1({"a": "x\n"}, {}, {"a": "x\ny\n"}) == 0.0
+    assert fuzzy_f1({"a": "x\n"}, {}, {"a": "x\n"}) == 1.0
+
+def test_fuzzy_partial_credit():
+    pre = {"a": "x\n"}
+    ref = {"a": "x\nreturn total + 1\n"}
+    near = fuzzy_f1(pre, {"a": "x\nreturn total + 2\n"}, ref)
+    far = fuzzy_f1(pre, {"a": "x\nprint('hello world')\n"}, ref)
+    assert 0.9 < near < 1.0 and far < near
+    assert f1(pre, {"a": "x\nreturn total + 2\n"}, ref) == 0.0

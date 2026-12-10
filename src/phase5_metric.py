@@ -34,3 +34,41 @@ def f1(pre: dict, cand: dict, ref: dict) -> float:
         return 0.0
     tp = sum((c & r).values())
     return 0.0 if tp == 0 else 2 * tp / (nc + nr)
+
+
+def _lines(c: collections.Counter) -> list:
+    return list(c.elements())
+
+
+def _best(line: str, pool: list) -> float:
+    best = 0.0
+    for p in pool:
+        sm = difflib.SequenceMatcher(a=line, b=p, autojunk=False)
+        if sm.real_quick_ratio() <= best or sm.quick_ratio() <= best:
+            continue
+        best = max(best, sm.ratio())
+        if best == 1.0:
+            break
+    return best
+
+
+def fuzzy_f1(pre: dict, cand: dict, ref: dict) -> float:
+    """Soft line F1 (DECISIONS run 5, fixed before any test scoring).
+
+    Same added-line sets as f1(). Soft precision = mean over candidate lines of the best
+    difflib ratio against any reference line; soft recall = mean over reference lines of the best
+    ratio against any candidate line; score = harmonic mean. Both empty -> 1.0; one empty -> 0.0.
+    """
+    c, r = collections.Counter(), collections.Counter()
+    for f in pre:
+        c += added(pre[f], cand.get(f, pre[f]))
+        r += added(pre[f], ref[f])
+    cl, rl = _lines(c), _lines(r)
+    if not cl and not rl:
+        return 1.0
+    if not cl or not rl:
+        return 0.0
+    rs, cs = list(r), list(c)  # distinct lines suffice for best-match search
+    p = sum(_best(l, rs) for l in cl) / len(cl)
+    q = sum(_best(l, cs) for l in rl) / len(rl)
+    return 0.0 if p + q == 0 else 2 * p * q / (p + q)
