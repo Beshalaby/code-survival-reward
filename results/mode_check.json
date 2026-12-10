@@ -1,0 +1,14 @@
+{
+ "git_commit": "5f95e680273d356f5c718761f8a362c2ca4da603",
+ "labeled_sessions": 6234,
+ "entire_human_only_sessions": 1297,
+ "of_those_with_kept_agent_lines": 998,
+ "share_with_kept_agent_lines": 0.7695,
+ "their_kept_agent_lines_total": 438248,
+ "entire_agent_lines_zero_share": 1.0,
+ "attribution_metric_version_counts": {
+  "nan": 845,
+  "2.0": 452
+ },
+ "entire_agent_percentage_null_sessions": 576
+}
