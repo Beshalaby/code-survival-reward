@@ -1,0 +1,177 @@
+{
+ "git_commit": "f2820f650b569bac6896a0f75b19b329f46a9c4e",
+ "val": {
+  "all": {
+   "n": 2131,
+   "mean_label": 0.6784,
+   "rm": {
+    "n": 2131,
+    "n_binary": 2016,
+    "n_repos": 60,
+    "auroc": 0.8804,
+    "spearman": 0.5264,
+    "auroc_ci95": [
+     0.8479,
+     0.911
+    ],
+    "spearman_ci95": [
+     0.4311,
+     0.606
+    ]
+   },
+   "C_session_success_auroc": 0.6249,
+   "size_only_auroc": 0.5085,
+   "more_lines_kept": {
+    "auroc": 0.4915,
+    "auroc_ci95": [
+     0.4582,
+     0.5348
+    ]
+   }
+  },
+  "all_files_committed": {
+   "n": 1071,
+   "mean_label": 0.9398,
+   "rm": {
+    "n": 1071,
+    "n_binary": 1038,
+    "n_repos": 53,
+    "auroc": 0.651,
+    "spearman": -0.0334,
+    "auroc_ci95": [
+     0.5722,
+     0.7253
+    ],
+    "spearman_ci95": [
+     -0.1064,
+     0.0619
+    ]
+   },
+   "C_session_success_auroc": 0.5171,
+   "size_only_auroc": 0.24,
+   "more_lines_kept": {
+    "auroc": 0.76,
+    "auroc_ci95": [
+     0.7063,
+     0.8165
+    ]
+   }
+  },
+  "some_file_uncommitted": {
+   "n": 1060,
+   "mean_label": 0.4144,
+   "rm": {
+    "n": 1060,
+    "n_binary": 978,
+    "n_repos": 50,
+    "auroc": 0.8827,
+    "spearman": 0.637,
+    "auroc_ci95": [
+     0.8183,
+     0.9315
+    ],
+    "spearman_ci95": [
+     0.5431,
+     0.7028
+    ]
+   },
+   "C_session_success_auroc": 0.6449,
+   "size_only_auroc": 0.5179,
+   "more_lines_kept": {
+    "auroc": 0.4821,
+    "auroc_ci95": [
+     0.4042,
+     0.5592
+    ]
+   }
+  },
+  "share_turns_with_uncommitted_file": 0.4974
+ },
+ "test": {
+  "all": {
+   "n": 1635,
+   "mean_label": 0.7132,
+   "rm": {
+    "n": 1635,
+    "n_binary": 1554,
+    "n_repos": 67,
+    "auroc": 0.8905,
+    "spearman": 0.5091,
+    "auroc_ci95": [
+     0.8562,
+     0.9126
+    ],
+    "spearman_ci95": [
+     0.371,
+     0.597
+    ]
+   },
+   "C_session_success_auroc": 0.6343,
+   "size_only_auroc": 0.5022,
+   "more_lines_kept": {
+    "auroc": 0.4978,
+    "auroc_ci95": [
+     0.4266,
+     0.5743
+    ]
+   }
+  },
+  "all_files_committed": {
+   "n": 906,
+   "mean_label": 0.9276,
+   "rm": {
+    "n": 906,
+    "n_binary": 870,
+    "n_repos": 62,
+    "auroc": 0.6739,
+    "spearman": 0.0167,
+    "auroc_ci95": [
+     0.5803,
+     0.7585
+    ],
+    "spearman_ci95": [
+     -0.0928,
+     0.112
+    ]
+   },
+   "C_session_success_auroc": 0.592,
+   "size_only_auroc": 0.2784,
+   "more_lines_kept": {
+    "auroc": 0.7216,
+    "auroc_ci95": [
+     0.6377,
+     0.7904
+    ]
+   }
+  },
+  "some_file_uncommitted": {
+   "n": 729,
+   "mean_label": 0.4468,
+   "rm": {
+    "n": 729,
+    "n_binary": 684,
+    "n_repos": 53,
+    "auroc": 0.9221,
+    "spearman": 0.6897,
+    "auroc_ci95": [
+     0.8947,
+     0.9418
+    ],
+    "spearman_ci95": [
+     0.6078,
+     0.7255
+    ]
+   },
+   "C_session_success_auroc": 0.6689,
+   "size_only_auroc": 0.4713,
+   "more_lines_kept": {
+    "auroc": 0.5287,
+    "auroc_ci95": [
+     0.4394,
+     0.6201
+    ]
+   }
+  },
+  "share_turns_with_uncommitted_file": 0.4459
+ }
+}
