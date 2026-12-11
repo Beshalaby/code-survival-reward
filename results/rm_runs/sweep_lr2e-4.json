@@ -1,0 +1,71 @@
+{
+ "git_commit": "c44c199052f1e376284fd095a018200ced6b9d62",
+ "config": {
+  "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "run": "sweep_lr2e-4",
+  "lr": 0.0002,
+  "epochs": 1,
+  "r": 16,
+  "alpha": 32,
+  "max_len": 2048,
+  "tok_per_batch": 16384,
+  "eff_batch": 16,
+  "limit_train": 4000,
+  "limit_val": null,
+  "seed": 0,
+  "inputs": "data/rm_inputs.jsonl",
+  "max_steps": null,
+  "grad_ckpt": 1
+ },
+ "n_train": 4000,
+ "n_val": 2131,
+ "accum": 1,
+ "optimizer_steps": 204,
+ "epochs": [
+  {
+   "n": 2131,
+   "n_binary": 2016,
+   "n_repos": 60,
+   "auroc": 0.7903,
+   "spearman": 0.422,
+   "auroc_ci95": [
+    0.7324,
+    0.8437
+   ],
+   "spearman_ci95": [
+    0.32,
+    0.5206
+   ],
+   "spearman_score_vs_size": -0.1856,
+   "by_size": {
+    "1-5": {
+     "n": 563,
+     "n_binary": 536,
+     "pos_rate": 0.7015,
+     "auroc": 0.7744
+    },
+    "6-20": {
+     "n": 441,
+     "n_binary": 420,
+     "pos_rate": 0.7024,
+     "auroc": 0.806
+    },
+    "21-100": {
+     "n": 575,
+     "n_binary": 538,
+     "pos_rate": 0.6914,
+     "auroc": 0.7915
+    },
+    "101-inf": {
+     "n": 552,
+     "n_binary": 522,
+     "pos_rate": 0.6782,
+     "auroc": 0.8012
+    }
+   },
+   "epoch": 1,
+   "optimizer_steps": 204,
+   "minutes": 79.2
+  }
+ ]
+}
