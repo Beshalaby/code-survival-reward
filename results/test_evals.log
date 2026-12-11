@@ -1,1 +1,2 @@
 2026-12-10T19:05Z run5 SANITY CHECK ONLY (not a reported result, no tuning): phase5 metric on the 10 pilot test turns (data/phase5_cands_luna_pilot10.jsonl). mean cand F1 0.115, oracle best-of-8 0.153, original agent 0.968. Code: inline check with src/phase5_metric.py f1.
+2026-12-11T08:24:14Z Dry run of src/phase5_bestofn.py --analyze with RANDOM placeholder RM scores (pipeline check, no RM). Displayed on all 200 Phase 5 test turns: exact F1 random-selector mean 0.1309, oracle 0.1896 (RM-independent). Outputs deleted, nothing tuned.
