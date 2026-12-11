@@ -1,2 +1,3 @@
 2026-12-10T19:05Z run5 SANITY CHECK ONLY (not a reported result, no tuning): phase5 metric on the 10 pilot test turns (data/phase5_cands_luna_pilot10.jsonl). mean cand F1 0.115, oracle best-of-8 0.153, original agent 0.968. Code: inline check with src/phase5_metric.py f1.
 2026-12-11T08:24:14Z Dry run of src/phase5_bestofn.py --analyze with RANDOM placeholder RM scores (pipeline check, no RM). Displayed on all 200 Phase 5 test turns: exact F1 random-selector mean 0.1309, oracle 0.1896 (RM-independent). Outputs deleted, nothing tuned.
+2026-12-11T14:27:46Z Phase 3 RM test eval, ckpt checkpoints/full_lr0.0002/epoch1, git 90b4b7847914d740adbbf07003019e22b5e45d29: n=1635, RM AUROC 0.8905 [0.8562, 0.9126], Spearman 0.5091; A AUROC 0.603; C AUROC 0.6343 -> results/rm_test.json

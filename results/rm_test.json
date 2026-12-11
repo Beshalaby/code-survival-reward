@@ -1,0 +1,196 @@
+{
+ "git_commit": "90b4b7847914d740adbbf07003019e22b5e45d29",
+ "ckpt": "checkpoints/full_lr0.0002/epoch1",
+ "date": "2026-12-11T14:27:46Z",
+ "n_test": 1635,
+ "RM": {
+  "n": 1635,
+  "n_binary": 1554,
+  "n_repos": 67,
+  "auroc": 0.8905,
+  "spearman": 0.5091,
+  "auroc_ci95": [
+   0.8562,
+   0.9126
+  ],
+  "spearman_ci95": [
+   0.371,
+   0.597
+  ],
+  "spearman_score_vs_size": 0.181,
+  "by_size": {
+   "1-5": {
+    "n": 370,
+    "n_binary": 358,
+    "pos_rate": 0.6983,
+    "auroc": 0.8202
+   },
+   "6-20": {
+    "n": 349,
+    "n_binary": 332,
+    "pos_rate": 0.7349,
+    "auroc": 0.9023
+   },
+   "21-100": {
+    "n": 413,
+    "n_binary": 391,
+    "pos_rate": 0.7724,
+    "auroc": 0.8952
+   },
+   "101-inf": {
+    "n": 503,
+    "n_binary": 473,
+    "pos_rate": 0.7104,
+    "auroc": 0.9247
+   }
+  }
+ },
+ "A_features": {
+  "n": 1635,
+  "n_binary": 1554,
+  "n_repos": 67,
+  "auroc": 0.603,
+  "spearman": 0.1267,
+  "auroc_ci95": [
+   0.5097,
+   0.6746
+  ],
+  "spearman_ci95": [
+   -0.0188,
+   0.2502
+  ],
+  "spearman_score_vs_size": -0.1853,
+  "by_size": {
+   "1-5": {
+    "n": 370,
+    "n_binary": 358,
+    "pos_rate": 0.6983,
+    "auroc": 0.5458
+   },
+   "6-20": {
+    "n": 349,
+    "n_binary": 332,
+    "pos_rate": 0.7349,
+    "auroc": 0.5422
+   },
+   "21-100": {
+    "n": 413,
+    "n_binary": 391,
+    "pos_rate": 0.7724,
+    "auroc": 0.6128
+   },
+   "101-inf": {
+    "n": 503,
+    "n_binary": 473,
+    "pos_rate": 0.7104,
+    "auroc": 0.6713
+   }
+  }
+ },
+ "size_only_neg_lines": {
+  "n": 1635,
+  "n_binary": 1554,
+  "n_repos": 67,
+  "auroc": 0.5022,
+  "spearman": 0.1423,
+  "auroc_ci95": [
+   0.4257,
+   0.5734
+  ],
+  "spearman_ci95": [
+   0.0291,
+   0.251
+  ],
+  "spearman_score_vs_size": -1.0,
+  "by_size": {
+   "1-5": {
+    "n": 370,
+    "n_binary": 358,
+    "pos_rate": 0.6983,
+    "auroc": 0.4943
+   },
+   "6-20": {
+    "n": 349,
+    "n_binary": 332,
+    "pos_rate": 0.7349,
+    "auroc": 0.5305
+   },
+   "21-100": {
+    "n": 413,
+    "n_binary": 391,
+    "pos_rate": 0.7724,
+    "auroc": 0.5469
+   },
+   "101-inf": {
+    "n": 503,
+    "n_binary": 473,
+    "pos_rate": 0.7104,
+    "auroc": 0.5531
+   }
+  }
+ },
+ "C_session_success": {
+  "n": 1635,
+  "n_binary": 1554,
+  "n_repos": 67,
+  "auroc": 0.6343,
+  "spearman": 0.1664,
+  "auroc_ci95": [
+   0.5449,
+   0.6953
+  ],
+  "spearman_ci95": [
+   0.0392,
+   0.2678
+  ],
+  "spearman_score_vs_size": 0.1006,
+  "by_size": {
+   "1-5": {
+    "n": 370,
+    "n_binary": 358,
+    "pos_rate": 0.6983,
+    "auroc": 0.5878
+   },
+   "6-20": {
+    "n": 349,
+    "n_binary": 332,
+    "pos_rate": 0.7349,
+    "auroc": 0.6931
+   },
+   "21-100": {
+    "n": 413,
+    "n_binary": 391,
+    "pos_rate": 0.7724,
+    "auroc": 0.6399
+   },
+   "101-inf": {
+    "n": 503,
+    "n_binary": 473,
+    "pos_rate": 0.7104,
+    "auroc": 0.6266
+   }
+  },
+  "coverage": 1.0
+ },
+ "paired_auroc_RM_minus_A": {
+  "diff": 0.2875,
+  "ci95": [
+   0.2124,
+   0.3762
+  ]
+ },
+ "paired_auroc_RM_minus_size": {
+  "diff": 0.3883,
+  "ci95": [
+   0.3195,
+   0.4561
+  ]
+ },
+ "paired_auroc_RM_minus_C": {
+  "diff": 0.2562,
+  "ci95": [
+   0.181,
+   0.3424
+  ]
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "git_commit": "90b4b7847914d740adbbf07003019e22b5e45d29",
+ "ckpt": "checkpoints/full_lr0.0002/epoch1",
+ "n_turns": 200,
+ "n_repos": 48,
+ "n_candidates_per_turn": 8,
+ "generator": "gpt-6-luna (DECISIONS run 5)",
+ "f1": {
+  "random": {
+   "mean": 0.1309,
+   "ci95": [
+    0.094,
+    0.1778
+   ]
+  },
+  "rm": {
+   "mean": 0.1302,
+   "ci95": [
+    0.092,
+    0.1812
+   ]
+  },
+  "oracle": {
+   "mean": 0.1896,
+   "ci95": [
+    0.149,
+    0.2425
+   ]
+  },
+  "agent": {
+   "mean": 0.9602,
+   "ci95": [
+    0.9358,
+    0.9819
+   ]
+  },
+  "rm_minus_random": {
+   "mean": -0.0007,
+   "ci95": [
+    -0.014,
+    0.012
+   ]
+  },
+  "rm_beats_random": {
+   "mean": 0.5119,
+   "ci95": [
+    0.4807,
+    0.5424
+   ]
+  }
+ },
+ "fuzzy_f1": {
+  "random": {
+   "mean": 0.4325,
+   "ci95": [
+    0.3943,
+    0.4741
+   ]
+  },
+  "rm": {
+   "mean": 0.4641,
+   "ci95": [
+    0.4252,
+    0.5046
+   ]
+  },
+  "oracle": {
+   "mean": 0.521,
+   "ci95": [
+    0.4841,
+    0.5636
+   ]
+  },
+  "agent": {
+   "mean": 0.9817,
+   "ci95": [
+    0.9686,
+    0.9923
+   ]
+  },
+  "rm_minus_random": {
+   "mean": 0.0316,
+   "ci95": [
+    0.0126,
+    0.0492
+   ]
+  },
+  "rm_beats_random": {
+   "mean": 0.5494,
+   "ci95": [
+    0.5045,
+    0.5909
+   ]
+  }
+ },
+ "rm_pick_empty_share": 0.095,
+ "rm_pick_lines_mean": 34.34,
+ "candidate_lines_mean": 26.56,
+ "rm_scores_agent_patch_above_all_candidates_share": 0.385,
+ "not_run": {
+  "tests": "SWE-chat turns have no runnable tests",
+  "llm_judge": "judge scores incomplete (0 of 1600)"
+ },
+ "notes": "rm_beats_random = probability the RM's pick scores higher than a random candidate (ties count half). rm_minus_random = RM pick metric minus the mean over the 8 candidates."
+}
