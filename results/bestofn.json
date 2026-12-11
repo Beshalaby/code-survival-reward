@@ -1,5 +1,5 @@
 {
- "git_commit": "90b4b7847914d740adbbf07003019e22b5e45d29",
+ "git_commit": "8360c974ac4135273eb7fcc82872a166b4a12add",
  "ckpt": "checkpoints/full_lr0.0002/epoch1",
  "n_turns": 200,
  "n_repos": 48,
@@ -47,6 +47,20 @@
     0.4807,
     0.5424
    ]
+  },
+  "judge": {
+   "mean": 0.1312,
+   "ci95": [
+    0.0934,
+    0.1771
+   ]
+  },
+  "rm_minus_judge": {
+   "mean": -0.001,
+   "ci95": [
+    -0.0186,
+    0.0173
+   ]
   }
  },
  "fuzzy_f1": {
@@ -91,6 +105,20 @@
     0.5045,
     0.5909
    ]
+  },
+  "judge": {
+   "mean": 0.4245,
+   "ci95": [
+    0.3848,
+    0.4671
+   ]
+  },
+  "rm_minus_judge": {
+   "mean": 0.0396,
+   "ci95": [
+    0.0192,
+    0.0599
+   ]
   }
  },
  "rm_pick_empty_share": 0.095,
@@ -98,8 +126,13 @@
  "candidate_lines_mean": 26.56,
  "rm_scores_agent_patch_above_all_candidates_share": 0.385,
  "not_run": {
-  "tests": "SWE-chat turns have no runnable tests",
-  "llm_judge": "judge scores incomplete (0 of 1600)"
+  "tests": "SWE-chat turns have no runnable tests"
+ },
+ "judge": {
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "prompt": "same as Baseline B (src/baseline_b_judge.py)",
+  "unparsed": 0
  },
  "notes": "rm_beats_random = probability the RM's pick scores higher than a random candidate (ties count half). rm_minus_random = RM pick metric minus the mean over the 8 candidates."
 }
