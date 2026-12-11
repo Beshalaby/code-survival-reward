@@ -7,7 +7,8 @@
 
 Selectors: (a) random = exact expectation over the 8 candidates; (b) RM = highest score, ties to
 the lowest index; oracle = best candidate by the metric (upper bound); the original agent patch as
-a reference point. (c) LLM judge and (d) tests: see "not_run" in the output.
+a reference point. (c) LLM judge = highest GPT-6.2 Sol score with the Baseline B prompt
+(results/judge_raw_phase5_cands.jsonl, if complete); (d) tests: not possible, see "not_run".
 Metrics (DECISIONS run 5, fixed before test scoring): exact line F1 and fuzzy line F1 vs the
 committed code. 95% CIs: 1,000 bootstrap resamples of repos, seed 0.
 """
@@ -68,6 +69,13 @@ def analyze(ckpt):
     sc = {}
     for r in map(json.loads, open("data/phase5_rm_scores.jsonl")):
         sc[(r["session_id"], r["turn_idx"], r["cand"])] = r["score"]
+    jpath = pathlib.Path("results/judge_raw_phase5_cands.jsonl")
+    judge = {}
+    if jpath.exists():
+        for r in map(json.loads, jpath.open()):
+            sid, c = r["session_id"].rsplit("#", 1)
+            judge[(sid, r["turn_idx"], int(c))] = r["score"]
+    use_judge = len(judge) == 1600
     rows = []
     for k, t in turns.items():
         cs = cands[k]["cands"]
@@ -81,8 +89,14 @@ def analyze(ckpt):
         nlines = [sum(len(v) for v in files_of(pre, c["files"] or {}).values()) for c in cs]
         r = {"repo": t["repo_id"], "rm_pick_empty": nlines[pick] == 0, "rm_pick_lines": nlines[pick],
              "mean_lines": float(np.mean(nlines)), "agent_score": sc[(k[0], k[1], -1)], "max_cand_score": max(s)}
+        if use_judge:  # unparseable judge replies count as -1 (never preferred); ties to the lowest index
+            js = [judge[(k[0], k[1], i)] if judge.get((k[0], k[1], i)) is not None else -1 for i in range(len(cs))]
+            jpick = int(np.argmax(js))
         for name in m:
             v = m[name]
+            if use_judge:
+                r[f"{name}_judge"] = v[jpick]
+                r[f"{name}_rm_minus_judge"] = v[pick] - v[jpick]
             r[f"{name}_random"] = float(np.mean(v)); r[f"{name}_rm"] = v[pick]; r[f"{name}_oracle"] = max(v)
             r[f"{name}_agent"] = f1(pre, t["agent_post"], ref) if name == "f1" else fuzzy_f1(pre, t["agent_post"], ref)
             r[f"{name}_rm_minus_random"] = v[pick] - float(np.mean(v))
@@ -93,14 +107,19 @@ def analyze(ckpt):
            "n_turns": len(rows), "n_repos": len(set(repos)), "n_candidates_per_turn": 8,
            "generator": "gpt-6-luna (DECISIONS run 5)"}
     for name in ("f1", "fuzzy_f1"):
-        out[name] = {sel: boot([r[f"{name}_{sel}"] for r in rows], repos)
-                     for sel in ("random", "rm", "oracle", "agent", "rm_minus_random", "rm_beats_random")}
+        sels = ["random", "rm", "oracle", "agent", "rm_minus_random", "rm_beats_random"]
+        if use_judge: sels += ["judge", "rm_minus_judge"]
+        out[name] = {sel: boot([r[f"{name}_{sel}"] for r in rows], repos) for sel in sels}
     out["rm_pick_empty_share"] = round(float(np.mean([r["rm_pick_empty"] for r in rows])), 4)
     out["rm_pick_lines_mean"] = round(float(np.mean([r["rm_pick_lines"] for r in rows])), 2)
     out["candidate_lines_mean"] = round(float(np.mean([r["mean_lines"] for r in rows])), 2)
     out["rm_scores_agent_patch_above_all_candidates_share"] = round(float(np.mean([r["agent_score"] > r["max_cand_score"] for r in rows])), 4)
-    out["not_run"] = {"llm_judge": "needs OPENAI_API_KEY on the GB10 (not set); see NEEDS_BASSIL",
-                      "tests": "SWE-chat turns have no runnable tests"}
+    out["not_run"] = {"tests": "SWE-chat turns have no runnable tests"}
+    if use_judge:
+        out["judge"] = {"model": "gpt-6.2-sol", "effort": "low", "prompt": "same as Baseline B (src/baseline_b_judge.py)",
+                        "unparsed": sum(v is None for v in judge.values())}
+    else:
+        out["not_run"]["llm_judge"] = f"judge scores incomplete ({len(judge)} of 1600)"
     out["notes"] = ("rm_beats_random = probability the RM's pick scores higher than a random candidate "
                     "(ties count half). rm_minus_random = RM pick metric minus the mean over the 8 candidates.")
     json.dump(out, open("results/bestofn.json", "w"), indent=1)
