@@ -4,14 +4,14 @@ Sources read on 2026-12-10:
 - Paper: arXiv 2604.20779v2, "SWE-chat: Coding Agent Interactions From Real Users in the Wild" (Baumann, Padmakumar, Li, Yang, Yang, Koyejo), COLM 2026.
 - Dataset card: huggingface.co/datasets/SALT-NLP/SWE-chat.
 
-**Verification (run 2, 2026-12-10):** checked against the real arXiv PDF (39 pages, fetched from
+**Verification (2026-12-10):** checked against the real arXiv PDF (39 pages, fetched from
 arxiv.org/pdf/2604.20779) and the raw dataset card README (HF revision
 202b071f18e03c79df5a7287565ce2ebc5ee7756). Items that were marked (verify) are resolved inline
-below. See "Run 2 verification" at the bottom for what changed.
+below. See "Verification against the PDF" at the bottom for what changed.
 
 ## Dataset (card, live v2 release)
 - License: **odc-by** (Open Data Commons Attribution). Gated: accept a contact-sharing form on HF.
-  Redistribution of derived labels still needs Bassil's call (hard rule), but odc-by is permissive.
+  Redistribution of derived labels is an open question, but odc-by is permissive.
 - Collected from public GitHub repos that use the Entire.io CLI, which checkpoints agent sessions
   on a metadata branch (`entire/checkpoints/v1`).
 - Agents: Claude Code, Codex, Gemini CLI, Cursor, OpenCode, Copilot CLI, Factory Droid, Pi.
@@ -54,7 +54,7 @@ commit), agent edits, committed version. After each call, diff old vs. new file 
 - Eq. 2, **coding efficiency**: surviving agent lines / cumulative agent lines produced
   (self-overwritten lines stay in the denominator). **59.4%** overall. This is the abstract's "59%".
 - Eq. 3, **code survival rate**: surviving agent lines / agent lines in the final state (net output).
-  **65.4%** all modes, 62.6% collaborative, 69.9% vibe coding. This is PROMPT.md's 65.4%.
+  **65.4%** all modes, 62.6% collaborative, 69.9% vibe coding. This is the 65.4% we validate against.
 - Population for Table 3: excludes human-only sessions, and only sessions whose commit lines can
   be unambiguously attributed (47.7% of sessions, App. D.3). Verified in the PDF.
 - Loss breakdown (Table 3 bar, verified on the rendered page): survived 59.4, agent self-overwrite
@@ -73,7 +73,7 @@ session-checkpoint join key; this must come from the real schema (docs/schema.md
 ## Coding modes (per session, by agent-authored share of committed lines)
 - Human-only: 0% (25.0% of sessions)
 - Collaborative: >0% and <99% (33.9%)
-- Vibe coding: >=99% (41.1%). Paper text says ">99%", figure says ">=99%". We use >=99% (see DECISIONS).
+- Vibe coding: >=99% (41.1%). Paper text says ">99%", figure says ">=99%". We use >=99% (see docs/methods.md).
 
 ## LLM annotations
 - prompt_intent: create new code, refactor, debug, understand, connect, git, test, other (kappa 0.709).
@@ -82,7 +82,7 @@ session-checkpoint join key; this must come from the real schema (docs/schema.md
 - session_success: 0-100 (mean 73.2; human-human ICC 0.503). Baseline C uses this.
 - repo_type_domain, repo_type_audience.
 
-## Run 2 verification (real PDF, 2026-12-10)
+## Verification against the PDF (2026-12-10)
 Confirmed as written: Eq. 1-3 definitions (App. D.2, p. 21-22), difflib.SequenceMatcher replay with
 base/agent tags, Table 3 values (59.4 / 65.4 all modes, 55.9 / 62.6 collaborative, 65.0 / 69.9 vibe),
 47.7% unambiguous sessions (D.3), 92/100 deleted snippets never reappeared (plus 4 reappeared with few
@@ -102,6 +102,6 @@ New or corrected:
 - **Whitespace.** The paper does not mention whitespace or formatter normalization anywhere.
   Our normalized score is an addition; report the unnormalized score as the paper-comparable one.
 - **License.** Ethics statement: only repositories whose licenses allow redistribution are included.
-  Card license odc-by. Redistribution of derived labels is still Bassil's call.
+  Card license odc-by. Redistribution of derived labels is still an open question.
 - **Gating.** HF API reports `gated: auto` (automatic approval after accepting the terms). Data files
   return 401 without a token.

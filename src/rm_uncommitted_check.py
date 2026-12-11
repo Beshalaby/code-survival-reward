@@ -1,7 +1,7 @@
 """Phase 3 follow-up: how much of the RM's accuracy comes from files that never reach the commit?
 
 A turn's agent lines in an in-repo file that is absent from the commit count as dropped
-(DECISIONS run 2). Those turns have much lower labels, and the RM sees the file paths. This splits
+(docs/methods.md). Those turns have much lower labels, and the RM sees the file paths. This splits
 RM and baseline metrics by whether the turn touched any uncommitted file, on val and on test.
 Uses the existing prediction files (no new model, no tuning): data/rm_preds/full_lr0.0002_e1_val.jsonl
 and data/rm_preds/test_scores.jsonl. Writes results/rm_uncommitted_check.json.

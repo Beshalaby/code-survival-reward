@@ -1,7 +1,7 @@
 """Build the per-turn label table used by Phase 2+ (data/turn_labels.parquet).
 
 One row per (session_id, turn_idx) with at least one agent line. Label = kept_raw / turn_lines
-(DECISIONS run 2). Population: files with status ok or uncommitted_in_repo; turns are dropped
+(docs/methods.md). Population: files with status ok or uncommitted_in_repo; turns are dropped
 when any committed file they touched failed replay checks (replay_ok False) or edit replay.
 Joins prompt text and annotations, session metadata, repo and split.
 """

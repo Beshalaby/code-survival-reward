@@ -11,7 +11,7 @@ For every usable commit row (status ok, has agent_changes and file_attribution):
      normalized variant). Agent lines inside matched blocks survived.
 
 Outputs one row per (commit, file) and one row per (commit, file, turn).
-All interpretation choices are in DECISIONS.md (run 2).
+All interpretation choices are in docs/methods.md.
 """
 from __future__ import annotations
 

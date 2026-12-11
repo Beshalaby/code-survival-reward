@@ -2,14 +2,14 @@
 
 --build: writes data/phase5_rm_inputs.jsonl, one RM input per candidate (and one for the original
   agent patch, cand = -1): the user prompt + raw added lines of diff(pre-turn, candidate) per file,
-  the same layout the RM was trained on. Unparsed candidates are empty patches (DECISIONS run 5).
+  the same layout the RM was trained on. Unparsed candidates are empty patches (docs/methods.md).
 --analyze: reads data/phase5_rm_scores.jsonl (from src/rm_score.py) and writes results/bestofn.json.
 
 Selectors: (a) random = exact expectation over the 8 candidates; (b) RM = highest score, ties to
 the lowest index; oracle = best candidate by the metric (upper bound); the original agent patch as
 a reference point. (c) LLM judge = highest GPT-6.2 Sol score with the Baseline B prompt
 (results/judge_raw_phase5_cands.jsonl, if complete); (d) tests: not possible, see "not_run".
-Metrics (DECISIONS run 5, fixed before test scoring): exact line F1 and fuzzy line F1 vs the
+Metrics (docs/methods.md, fixed before test scoring): exact line F1 and fuzzy line F1 vs the
 committed code. 95% CIs: 1,000 bootstrap resamples of repos, seed 0.
 """
 import argparse, difflib, json, subprocess, sys, pathlib
@@ -105,7 +105,7 @@ def analyze(ckpt):
     repos = [r["repo"] for r in rows]
     out = {"git_commit": subprocess.check_output(["git", "rev-parse", "HEAD"]).decode().strip(), "ckpt": ckpt,
            "n_turns": len(rows), "n_repos": len(set(repos)), "n_candidates_per_turn": 8,
-           "generator": "gpt-6-luna (DECISIONS run 5)"}
+           "generator": "gpt-6-luna (docs/methods.md)"}
     for name in ("f1", "fuzzy_f1"):
         sels = ["random", "rm", "oracle", "agent", "rm_minus_random", "rm_beats_random"]
         if use_judge: sels += ["judge", "rm_minus_judge"]

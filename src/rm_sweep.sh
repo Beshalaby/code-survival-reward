@@ -1,5 +1,5 @@
 #!/bin/bash
-# Phase 3 sweep (DECISIONS run 6): learning rate on a 4,000-turn train subset, 1 epoch each,
+# Phase 3 sweep (docs/methods.md): learning rate on a 4,000-turn train subset, 1 epoch each,
 # scored on all of val. The best lr by val AUROC is then trained on all of train (rm_full.sh).
 set -e
 cd "$(dirname "$0")/.."

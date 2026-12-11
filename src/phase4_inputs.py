@@ -1,4 +1,4 @@
-"""Phase 4: build RM inputs from data/ext_rebench.parquet (DECISIONS run 4 and run 6).
+"""Phase 4: build RM inputs from data/ext_rebench.parquet (docs/methods.md).
 
 prompt = the text inside <issue_description> (OpenHands boilerplate stripped); files = `+` lines of
 model_patch per file, the same layout the RM was trained on. Sample (seed 0), chosen without any

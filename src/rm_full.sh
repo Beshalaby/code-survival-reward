@@ -1,7 +1,7 @@
 #!/bin/bash
-# Phase 3 final training (DECISIONS run 6): waits for the sweep, picks the lr with the best val
+# Phase 3 final training (docs/methods.md): waits for the sweep, picks the lr with the best val
 # AUROC from results/rm_runs/sweep_lr*.json, trains on all of train for 1 epoch (val scored and
-# checkpoint saved). Sweep cut short for time on 2026-12-11; see DECISIONS run 6.
+# checkpoint saved). Sweep cut short for time on 2026-12-11; see docs/methods.md.
 set -e
 cd "$(dirname "$0")/.."
 . .venv/bin/activate

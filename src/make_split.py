@@ -3,7 +3,7 @@
 Unit = repo group: a fork is grouped with its GitHub `source` (root) repo so near-identical
 code never lands in two splits. Groups are shuffled with a fixed seed and filled into test,
 then val, until each holds >= 10% of sessions. Groups holding more than MAX_EVAL_SHARE of all
-sessions go to train so one repo cannot dominate an eval split (DECISIONS run 2).
+sessions go to train so one repo cannot dominate an eval split (docs/methods.md).
 """
 import json, random, subprocess, sys
 import pandas as pd

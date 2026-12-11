@@ -1,4 +1,4 @@
-"""Shared metrics, same definitions as src/baselines.py (DECISIONS run 3): binary = label >= 0.8
+"""Shared metrics, same definitions as src/baselines.py (docs/methods.md): binary = label >= 0.8
 vs <= 0.2 (middle dropped) for AUROC; Spearman on the continuous label; 95% CIs from 1,000
 bootstrap resamples of repos (seed 0). Also AUROC inside turn-size buckets (short-diff check).
 """

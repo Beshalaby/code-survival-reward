@@ -2,7 +2,7 @@
 
 Input: data/phase5_turns.jsonl (src/phase5_select.py). The model sees the user's request and the
 pre-turn text of the files the original turn edited (so it is told which files to change; noted
-in DECISIONS run 5). It returns the full new text of each file it changes. It never sees the
+in docs/methods.md). It returns the full new text of each file it changes. It never sees the
 original agent's patch or the committed code.
 One API call per turn with n=N samples (input billed once), temperature 1.0.
 Budget-capped like baseline_b_judge.py: refuses to start if costs.csv total + worst-case

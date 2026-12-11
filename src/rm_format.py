@@ -9,7 +9,7 @@ Input = the user's request + the lines the change adds, per file. No outcome inf
   +<line>
   ...
 Total length is capped at max_len tokens; the diff tail is cut when it does not fit.
-File context beyond the changed lines is not included (DECISIONS run 6).
+File context beyond the changed lines is not included (docs/methods.md).
 """
 MAX_PROMPT_TOKENS = 512
 MAX_LINE_CHARS = 300  # long minified lines are cut so one line cannot eat the budget

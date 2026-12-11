@@ -5,13 +5,13 @@ worst-case cost of the whole batch and refuses to run if costs.csv total + estim
 Resumable: one JSON line per turn in results/judge_raw_<tag>.jsonl. Appends the real usage to
 costs.csv when done. Scoring is in src/score_baseline_b.py.
 
-Model id and reasoning effort are recorded in DECISIONS.md (run 5).
+Model id and reasoning effort are recorded in docs/methods.md.
 Usage: python -I src/baseline_b_judge.py --in data/turn_diffs_val300.jsonl --model <id> \
            --price-in <usd per 1M> --price-out <usd per 1M> [--limit 10]
 """
 import argparse, concurrent.futures, threading, csv, datetime, json, os, pathlib, subprocess, sys, time, urllib.request
 
-CAP = 40.0  # total paid-API budget, PROMPT.md; raise only if NEEDS_BASSIL records approval
+CAP = 40.0  # total paid-API budget for the project, checked against costs.csv
 MAX_PROMPT_CHARS, MAX_DIFF_CHARS = 3000, 12000
 SYSTEM = ("You review code changes made by an AI coding agent for a developer. Given the developer's "
           "request and the lines the agent wrote, estimate the probability (0 to 100) that the developer "

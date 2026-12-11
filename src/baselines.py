@@ -1,7 +1,7 @@
 """Phase 2 baselines A (logistic regression on simple features) and C (SWE-chat session_success).
 Fit on train, report on val only. Test split is not touched.
 
-Targets (DECISIONS run 3): continuous label = kept_raw / turn_lines; binary = 1 if label >= 0.8,
+Targets (docs/methods.md): continuous label = kept_raw / turn_lines; binary = 1 if label >= 0.8,
 0 if label <= 0.2, middle dropped for AUROC. Metrics: AUROC (binary) and Spearman (continuous),
 with 95% bootstrap CIs resampling repos (1,000 reps, seed 0).
 Writes results/baselines.json.

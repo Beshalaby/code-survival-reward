@@ -4,7 +4,7 @@ Replay file states in order. After each agent edit, diff old vs. new lines with
 difflib.SequenceMatcher and tag each line "base" or "agent". Then compare the
 final per-turn state with the committed file to see which agent lines survived.
 
-Normalization (DECISIONS.md): strip trailing whitespace and collapse runs of
+Normalization (docs/methods.md): strip trailing whitespace and collapse runs of
 interior whitespace before matching, so reformatting is not counted as a rewrite.
 Raw matching is kept available for the with/without comparison.
 """

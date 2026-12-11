@@ -1,8 +1,7 @@
 """Phase 4: categories for the 50 RM-vs-tests disagreements in data/disagreements.md.
 
 The labels below were ASSIGNED BY AN AI MODEL (Claude), not by a human, on 2026-12-11, after reading
-each item's issue text and added lines. Bassil asked for this ("why dont you do the optional
-things"). He may override any label in data/disagreements.md; this script then needs re-running
+each item's issue text and added lines. Bassil asked for this. He may override any label in data/disagreements.md; this script then needs re-running
 with his overrides applied to LABELS. Categories: scope creep, over-engineering, style mismatch,
 test gap (tests pass but the patch has a problem a developer would likely not keep), RM miss
 (the RM's score looks wrong), unclear.

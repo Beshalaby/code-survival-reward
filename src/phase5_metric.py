@@ -1,4 +1,4 @@
-"""Phase 5 metric (DECISIONS run 5): line F1 between a candidate's added lines and the reference.
+"""Phase 5 metric (docs/methods.md): line F1 between a candidate's added lines and the reference.
 
 reference = '+' lines of diff(pre-turn, committed_version) over the turn's files
 candidate = '+' lines of diff(pre-turn, candidate) over the same files (unchanged files: none)
@@ -53,7 +53,7 @@ def _best(line: str, pool: list) -> float:
 
 
 def fuzzy_f1(pre: dict, cand: dict, ref: dict) -> float:
-    """Soft line F1 (DECISIONS run 5, fixed before any test scoring).
+    """Soft line F1 (docs/methods.md, fixed before any test scoring).
 
     Same added-line sets as f1(). Soft precision = mean over candidate lines of the best
     difflib ratio against any reference line; soft recall = mean over reference lines of the best

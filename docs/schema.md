@@ -1,11 +1,11 @@
 # SWE-chat schema (DRAFT from the dataset card)
 
 **Status:** written from the dataset card, then checked against the real parquet files at the pinned
-revision df393df (run 2). Column names for repositories, sessions and checkpoints match the card
+revision df393df . Column names for repositories, sessions and checkpoints match the card
 exactly. Sizes: commits.parquet 5.1 GB (1,247 row groups, 62,333 rows), conversations.parquet 6.4 GB
 (1,161 row groups, 11,607,572 rows). Example rows are not copied here because they hold user code.
 
-## Facts found on the real data (run 2)
+## Facts found on the real data
 - `commits.file_attribution` is JSON keyed by repo-relative path. Each value has `attribution`,
   `agent_version` (SWE-chat's own replay of the agent's final file) and `committed_version` (the
   full committed file). One extra entry per row can hold a summary instead (`total_committed_lines`,
@@ -58,7 +58,7 @@ exactly. Sizes: commits.parquet 5.1 GB (1,247 row groups, 62,333 rows), conversa
 
 ## Implications for labels (to confirm on real data)
 1. The parent file is not stored, but `committed_version` plus the commit `patch` rebuild it exactly
-   (reverse-apply the hunks). So the full App. D.2 three-state replay is possible (run 2 pipeline),
+   (reverse-apply the hunks). So the full App. D.2 three-state replay is possible (the label pipeline),
    and the run-1 idea of matching only `+` lines is no longer needed.
 2. `agent_version` lets us check our replay file by file (`replay_ok`).
 3. Turn boundary: a `user_prompt` row (excluding `system_injected`, and handling queued prompts) up to

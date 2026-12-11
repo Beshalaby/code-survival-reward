@@ -2,7 +2,7 @@
 import os, sys, json, time
 from huggingface_hub import hf_hub_download
 REPO = "SALT-NLP/SWE-chat"
-REV = "df393df57195593d4227aefc31f691f01d4b81a5"  # v2 release (DECISIONS run 2)
+REV = "df393df57195593d4227aefc31f691f01d4b81a5"  # v2 release (docs/methods.md)
 TABLES = sys.argv[1:] or ["repositories", "sessions", "checkpoints", "session_logs", "commits", "conversations"]
 out = "data/raw"
 for t in TABLES:
